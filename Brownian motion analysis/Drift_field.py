@@ -29,11 +29,11 @@ def drift_dynamics(drift_func, step, plot_range=(-1, 1)):
     ax.set_xlim(plot_range)
     ax.set_ylim(plot_range)
     ax.set_zlim(plot_range)
-    ax.set_title('Drift Dynamics')
+    ax.set_title('Original Drift Dynamics')
     ax.set_xlabel('x')
     ax.set_ylabel('y')
     ax.set_zlabel('z')
 
-    return np.array(true_drifts)
+    return np.array(true_drifts), U, V, W
 
 

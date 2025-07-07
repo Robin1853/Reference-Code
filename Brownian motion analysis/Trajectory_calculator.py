@@ -21,7 +21,7 @@ def trajectory(drift_func, D, dim, dt, N, M):
     ax = fig.add_subplot(111, projection='3d')
 
     ###First Trajectory
-    ax.plot(x[0, :,0], x[0, :,1], x[0, :,2], lw=1)
+    ax.plot(x[0, :,0], x[0, :,1], x[0, :, 2], lw=1)
     ax.scatter(x[0, 0, 0], x[0, 0, 1], x[0, 0, 2], color = 'r', s = 50)
     ax.scatter(x[0, -1, 0], x[0, -1, 1], x[0, -1, 2], color = 'g', s = 50)
     #ax.quiver(x[0, 0], x[0, 1], x[0, 2], v_drift[0], v_drift[1], v_drift[2], color = 'r')      ###for homogeneous drift vector
@@ -31,6 +31,9 @@ def trajectory(drift_func, D, dim, dt, N, M):
     ax.set_title('Brownian motion 3D')
     plt.grid(True)
     #plt.show()
+    xlim = ax.get_xlim()
+    ylim = ax.get_ylim()
+    zlim = ax.get_zlim()
 
-    return x
+    return x, [xlim, ylim, zlim]
 

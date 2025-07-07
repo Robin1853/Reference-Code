@@ -94,12 +94,16 @@ def KDTree_drift(local_point, tree, starts, steps, radius, dt):
     neighbor_steps = steps[indices]
     neighbor_positions = starts[indices]
 
-    dists = np.linalg.norm(neighbor_positions - local_point, axis=1)
+    midpoints = neighbor_positions + 0.5 * neighbor_steps
+    dists = np.linalg.norm(midpoints - local_point, axis=1)
+    mask = dists <= 2*radius
+    dists = dists[mask]
+    if len(dists) == 0:
+        return np.array([]), [], [], []
     weights = np.exp(- (dists**2) / (2 * (radius/2)**2))
     weights /= np.sum(weights)
-
-
-    weighted_drift = np.sum(neighbor_steps * weights[:, None], axis=0)/dt
+    relevant_steps = neighbor_steps[mask]
+    weighted_drift = np.sum(relevant_steps * weights[:, None], axis=0)/dt
     return weighted_drift, neighbor_steps, neighbor_positions, weights
 
 ###estimated local drift field
@@ -119,6 +123,8 @@ def plot_drift_field(tree, starts, steps, dt, radius=0.3, step=0.2):
             for k in range(X.shape[2]):
                 query = np.array([X[i, j, k], Y[i, j, k], Z[i, j, k]])
                 drift, _, _, _ = KDTree_drift(query, tree, starts, steps, radius, dt)
+                if len(drift) == 0:
+                    drift = [], [], []
                 U[i, j, k], V[i, j, k], W[i, j, k] = drift
                 est_drifts.append(drift)
 

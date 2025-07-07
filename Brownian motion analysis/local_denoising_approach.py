@@ -66,12 +66,25 @@ def drift_field_plot(X, Y, Z, U, V, W):
     ax.set_zlabel("z")
     plt.tight_layout()
 
-###drift estimation
-def drift_estimation(neighbor_starts, neighbor_steps, local_point, radius, dt, U,V, W, i, j, k):
-    dists = np.linalg.norm(neighbor_starts - local_point, axis=1)
+###radial weighting
+def weighting(midpoints, local_point, radius):
+    dists = np.linalg.norm(midpoints - local_point, axis=1)
+    mask = dists <= 2 * radius
+    dists = dists[mask]
+    if len(dists) == 0:
+        return np.array([]), mask
     weighting = np.exp(-(dists ** 2) / (2 * (radius / 2) ** 2))
     weight_normed = weighting / np.sum(weighting)
-    weighted_drift = np.sum(neighbor_steps * weight_normed[:, None], axis=0) / dt
+    return weight_normed, mask
+
+###drift estimation
+def drift_estimation(neighbor_starts, neighbor_steps, local_point, radius, dt, U, V, W, i, j, k):
+    midpoints = neighbor_starts + 0.5 * neighbor_steps
+    weight_normed, mask = weighting(midpoints, local_point, radius)
+    if len(weight_normed) == 0:
+        return U,V,W, np.zeros(3)
+    relevant_steps = neighbor_steps[mask]
+    weighted_drift = np.sum(relevant_steps * weight_normed[:, None], axis=0) / dt
     U[i, j, k], V[i, j, k], W[i, j, k] = weighted_drift
     return U, V, W, weighted_drift
 
