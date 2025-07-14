@@ -20,3 +20,6 @@ A small hands-on code of mine for a Scrapy spider that collects metadata from ar
 
 ## Quantum_Graph
 A quantum graph network to estimate the ground state of a five-particle system. The variational quantum time evolution (VQTE) is used to find general approximations to the structure/landscape of the eigenstates.
+
+## The Effects of Conditional Pooling Techniques in Quanvolutional Circuits of Quantum-Classical Hybrid Neural Networks
+This is the paper on the effect of quantum pooling techniques in image classification based on the work of my master's thesis.
